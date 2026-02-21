@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Bun
+*.lockb
+
+# Build output
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# Claude Tako runtime data
+.claude-tako/
+
+# Arduino build
+m5stack/build/
+m5stack/.pio/
+
+# Logs
+*.log

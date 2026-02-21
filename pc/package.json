@@ -1,0 +1,18 @@
+{
+  "name": "claude-tako-pc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "daemon": "bun run src/serial-daemon.ts",
+    "daemon:dry": "bun run src/serial-daemon.ts --dry-run",
+    "install-hooks": "bun run scripts/install-hooks.ts",
+    "test-sequence": "bun run scripts/test-sequence.ts"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0"
+  }
+}
