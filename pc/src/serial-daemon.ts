@@ -25,24 +25,9 @@ const log = (level: "info" | "warn" | "error", msg: string) => {
 const isDaemonRunning = (): boolean => {
   if (!existsSync(PID_PATH)) return false
 
-  const pid = parsePidFile()
-  if (pid == null) return false
-
-  return isProcessRunning(pid)
-}
-
-const parsePidFile = (): number | null => {
   try {
-    const content = readFileSync(PID_PATH, "utf-8").trim()
-    const pid = parseInt(content, 10)
-    return Number.isNaN(pid) ? null : pid
-  } catch {
-    return null
-  }
-}
-
-const isProcessRunning = (pid: number): boolean => {
-  try {
+    const pid = parseInt(readFileSync(PID_PATH, "utf-8").trim(), 10)
+    if (Number.isNaN(pid)) return false
     process.kill(pid, 0)
     return true
   } catch {
